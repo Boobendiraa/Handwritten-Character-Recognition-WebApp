@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Handwritten Character Recognition</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .card {
+            background: white;
+            color: #333;
+            width: 450px;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #243b55;
+        }
+
+        p {
+            font-size: 14px;
+            color: gray;
+            margin-bottom: 20px;
+        }
+
+        .upload-box {
+            border: 2px dashed #243b55;
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .upload-box:hover {
+            background: #f0f4ff;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 30px;
+            background: #243b55;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #141e30;
+        }
+
+        .preview-img {
+            margin-top: 20px;
+            width: 140px;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #243b55;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .loader {
+            margin-top: 20px;
+            display: none;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #243b55;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            animation: spin 1s linear infinite;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        .footer {
+            position: absolute;
+            bottom: -40px;
+            left: 0;
+            right: 0;
+            font-size: 13px;
+            color: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>AI Character Recognition</h1>
+    <p>Upload a handwritten letter image to predict the character.</p>
+
+    <form method="POST" enctype="multipart/form-data" onsubmit="showLoader()">
+        <label class="upload-box">
+            Click to Upload Image
+            <input type="file" name="image" accept="image/*" onchange="previewImage(event)" required>
+        </label>
+
+        <img id="preview" class="preview-img">
+
+        <div class="loader" id="loader"></div>
+
+        <button type="submit">Predict Letter</button>
+    </form>
+
+    {% if prediction %}
+        <div class="result">
+            Predicted Letter: {{ prediction }}
+        </div>
+    {% endif %}
+
+    <div class="footer">
+        User Interface Design
+    </div>
+</div>
+
+<script>
+function previewImage(event) {
+    const preview = document.getElementById('preview');
+    preview.src = URL.createObjectURL(event.target.files[0]);
+    preview.style.display = "block";
+}
+
+function showLoader() {
+    document.getElementById("loader").style.display = "block";
+}
+</script>
+
+</body>
+</html>
